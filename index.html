@@ -202,7 +202,55 @@ body::before{
     transform: scale(1.1); /* Ligero zoom para llenar el óvalo */
 }
 
-/* Texto */
+/* Sección de Cuenta Regresiva */
+.countdown-section {
+    margin: 20px 0;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.countdown-label {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+}
+
+.countdown-value {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 24px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(212,175,55,0.3);
+}
+
+.countdown-unit {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* Sección de Padres y Padrinos */
 .title{
     font-family: 'Cinzel', serif;
     font-size:38px;
@@ -485,6 +533,188 @@ body::before{
     box-shadow: 0 0 30px rgba(212,175,55,0.5);
 }
 
+/* Sección de Itinerario */
+.itinerary-section {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(212,175,55,0.2);
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.itinerary-label {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 25px;
+}
+
+.itinerary-timeline {
+    position: relative;
+    max-width: 220px;
+    margin: 0 auto;
+    padding-left: 30px;
+    text-align: left;
+}
+
+.itinerary-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, #d4af37, #d4af37, transparent);
+}
+
+.itinerary-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.itinerary-item::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: -24px;
+    width: 9px;
+    height: 9px;
+    background: #1a0000;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(212,175,55,0.4);
+    z-index: 1;
+}
+
+.itinerary-time {
+    font-family: 'Playfair Display', serif;
+    color: #d4af37;
+    font-size: 14px;
+    font-weight: 700;
+    display: block;
+}
+
+.itinerary-event {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 18px;
+    font-style: italic;
+}
+
+/* Sección de Mesa de Regalos */
+.gifts-section {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(212,175,55,0.2);
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.gifts-label {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.gifts-message {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 85%;
+    margin: 0 auto;
+}
+
+/* Sección de Imagen Secundaria en Arco */
+.arch-image-section {
+    margin-top: 30px;
+    padding: 20px 0;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.arch-container {
+    width: 200px;
+    height: 280px;
+    margin: 0 auto;
+    position: relative;
+    border: 3px solid #d4af37;
+    border-radius: 150px 150px 20px 20px; /* Forma de arco */
+    padding: 10px;
+    background: transparent;
+    box-shadow: 0 0 25px rgba(212,175,55,0.4);
+    overflow: hidden;
+}
+
+/* Borde interno para elegancia */
+.arch-container::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 1px solid rgba(212,175,55,0.6);
+    border-radius: 140px 140px 15px 15px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.arch-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 140px 140px 15px 15px;
+    display: block;
+    filter: brightness(1.1);
+    object-position: center 15%; /* Ajusta la posición para ver más la parte superior */
+    transform: scale(1.1); /* Ligero zoom para rellenar mejor el arco */
+}
+
+/* Botón de Música Flotante */
+#music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    background: rgba(26, 0, 0, 0.8);
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    color: #d4af37;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 0 15px rgba(212,175,55,0.3);
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+}
+
+#music-toggle.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.music-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
 /* Animaciones */
 @keyframes fadeIn{
     from{opacity:0;}
@@ -580,6 +810,22 @@ body::before{
     0%, 100% { opacity: 0.4; }
     50% { opacity: 1; }
 }
+
+/* Marca de Agua Discreta */
+.watermark {
+    display: block;
+    margin-top: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 9px;
+    color: rgba(212, 175, 55, 0.2); /* Color más suave */
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.watermark:hover {
+    color: rgba(212, 175, 55, 0.5);
+}
 </style>
 </head>
 
@@ -611,7 +857,30 @@ body::before{
 
         <!-- Imagen Secundaria debajo del nombre -->
         <div class="image-container-secondary">
-            <img class="xv-image-secondary" src="xv3.JPG" alt="Genesis XV">
+            <img class="xv-image-secondary" src="principal.jpg" alt="Genesis XV">
+        </div>
+
+        <!-- Cuenta Regresiva -->
+        <div class="countdown-section">
+            <span class="countdown-label">Faltan</span>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <span id="days" class="countdown-value">00</span>
+                    <span class="countdown-unit">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <span id="hours" class="countdown-value">00</span>
+                    <span class="countdown-unit">Hrs</span>
+                </div>
+                <div class="countdown-item">
+                    <span id="minutes" class="countdown-value">00</span>
+                    <span class="countdown-unit">Min</span>
+                </div>
+                <div class="countdown-item">
+                    <span id="seconds" class="countdown-value">00</span>
+                    <span class="countdown-unit">Seg</span>
+                </div>
+            </div>
         </div>
 
         <img src="caballo.png" class="horse-separator" alt="Icono Caballo">
@@ -668,21 +937,121 @@ body::before{
             <span class="dress-code-note">Nota importante: Favor de no asistir con vestimenta de color rojo.</span>
         </div>
 
+        <!-- Sección de Itinerario -->
+        <div class="itinerary-section">
+            <span class="itinerary-label">Itinerario</span>
+            <div class="itinerary-timeline">
+                <div class="itinerary-item">
+                    <span class="itinerary-time">07:00 PM</span>
+                    <span class="itinerary-event">Recepción</span>
+                </div>
+                <div class="itinerary-item">
+                    <span class="itinerary-time">08:00 PM</span>
+                    <span class="itinerary-event">Vals</span>
+                </div>
+                <div class="itinerary-item">
+                    <span class="itinerary-time">09:00 PM</span>
+                    <span class="itinerary-event">Comida</span>
+                </div>
+                <div class="itinerary-item">
+                    <span class="itinerary-time">10:00 PM</span>
+                    <span class="itinerary-event">Fiesta</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Mesa de Regalos -->
+        <div class="gifts-section">
+            <span class="gifts-label">Mesa de Regalos</span>
+            <p class="gifts-message">
+                "Mi mayor regalo es tu presencia, pero si gustas algún detalle ,habra lluvia de sobres ese día"
+            </p>
+        </div>
+
+        <!-- Sección de Imagen en Arco -->
+        <div class="arch-image-section">
+            <div class="arch-container">
+                <img src="secundaria.jpg" class="arch-image" alt="Imagen secundaria">
+            </div>
+        </div>
+
         <!-- Sección de Confirmación -->
         <div class="confirm-section">
             <span class="confirm-label">Confirma asistencia</span>
-            <a href="#" class="btn-confirm">Confirmar Asistencia</a>
+            <a href="https://wa.me/527531186619?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Genesis" target="_blank" class="btn-confirm">Confirmar Asistencia</a>
         </div>
+
+        <!-- Marca de Agua -->
+        <a href="https://www.facebook.com/profile.php?id=61575459699823" target="_blank" class="watermark">
+            Invitaciones Kiki
+        </a>
 
     </div>
 </div>
 
+<!-- Música de Fondo -->
+<audio id="bg-music" loop>
+    <source src="cancionxv.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Botón de Control de Música -->
+<div id="music-toggle" onclick="toggleMusic()">
+    <svg class="music-icon" viewBox="0 0 24 24">
+        <path id="music-path" d="M12,3V13.55C11.41,13.21 10.73,13 10,13C8.34,13 7,14.34 7,16C7,17.66 8.34,19 10,19C11.66,19 13,17.66 13,16V7H17V3H12Z" />
+    </svg>
+</div>
+
 <script>
+const music = document.getElementById('bg-music');
+const musicToggle = document.getElementById('music-toggle');
+const musicPath = document.getElementById('music-path');
+
 function closeOverlay() {
     const overlay = document.getElementById('welcome-overlay');
     overlay.classList.add('hidden');
-    document.body.style.overflow = 'auto'; // Habilita el scroll una vez abierto
+    document.body.style.overflow = 'auto';
+    
+    // Iniciar música al abrir
+    music.play().catch(error => {
+        console.log("Autoplay bloqueado por el navegador, esperando interacción.");
+    });
+    
+    // Mostrar el botón de control de música
+    musicToggle.classList.add('visible');
 }
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        musicPath.setAttribute('d', 'M12,3V13.55C11.41,13.21 10.73,13 10,13C8.34,13 7,14.34 7,16C7,17.66 8.34,19 10,19C11.66,19 13,17.66 13,16V7H17V3H12Z');
+    } else {
+        music.pause();
+        musicPath.setAttribute('d', 'M16,9.25L14.5,7.75L12,10.25L9.5,7.75L8,9.25L10.5,11.75L8,14.25L9.5,15.75L12,13.25L14.5,15.75L16,14.25L13.5,11.75L16,9.25M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2Z');
+    }
+}
+
+// Lógica de la Cuenta Regresiva
+const eventDate = new Date('June 6, 2026 17:00:00').getTime();
+
+const countdown = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days.toString().padStart(2, '0');
+    document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+    document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+    document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+    if (distance < 0) {
+        clearInterval(countdown);
+        document.querySelector(".countdown-section").innerHTML = "<span class='countdown-label'>¡Es hoy!</span>";
+    }
+}, 1000);
 </script>
 
 </body>
