@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV - Genesis</title>
+
+<!-- Fuentes PREMIUM -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cinzel:wght@400..700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding: 40px 0;
+    font-family: 'Playfair Display', serif;
+    background: #1a0000;
+    background: radial-gradient(circle at top, #5a0000, #1a0000 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Textura tipo cuero */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-image:url('https://www.transparenttextures.com/patterns/leather.png');
+    opacity:0.15;
+    z-index: 0;
+}
+
+/* Contenedor */
+.container{
+    width:90%;
+    max-width:420px;
+    z-index:1;
+    position: relative;
+}
+
+/* Tarjeta con Animación de Flote y Resplandor */
+.card{
+    padding:60px 30px;
+    border-radius:25px;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px);
+    border:2px solid #d4af37;
+    box-shadow: 0 0 40px rgba(212,175,55,0.15);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    animation: fadeIn 2s ease, floatGlow 6s infinite ease-in-out;
+}
+
+/* Efecto Cuerda Interno */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px dashed rgba(212,175,55,0.4);
+    border-radius: 18px;
+    pointer-events: none;
+}
+
+/* Herraduras en las esquinas */
+.corner-horseshoe {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    color: #d4af37;
+    opacity: 0.6;
+    filter: drop-shadow(0 0 5px rgba(212,175,55,0.3));
+}
+
+.top-left { top: 15px; left: 15px; transform: rotate(-45deg); }
+.top-right { top: 15px; right: 15px; transform: rotate(45deg); }
+.bottom-left { bottom: 15px; left: 15px; transform: rotate(-135deg); }
+.bottom-right { bottom: 15px; right: 15px; transform: rotate(135deg); }
+
+/* Ornamentos Temáticos Gold */
+.thematic-ornament {
+    width: 60px;
+    height: auto;
+    margin: 0 auto 15px;
+    display: block;
+    color: #d4af37;
+    filter: drop-shadow(0 0 5px rgba(212,175,55,0.3));
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.hat-icon {
+    width: 40px;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+/* Separador de Caballo */
+.horse-separator {
+    width: 35px;
+    height: auto;
+    margin: 25px auto;
+    display: block;
+    filter: brightness(0) saturate(100%) invert(77%) sepia(40%) saturate(500%) hue-rotate(5deg);
+    opacity: 0.8;
+}
+
+/* Imagen y Marco Real */
+.image-container{
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 35px;
+    position: relative;
+    padding: 8px;
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(212,175,55,0.5);
+    background: transparent;
+    overflow: hidden; /* Importante para el zoom */
+    opacity:0;
+    animation: zoomIn 2s ease forwards;
+    z-index: 2;
+}
+
+/* Segundo borde interno para elegancia extra */
+.image-container::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 1px solid rgba(212,175,55,0.6);
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.xv-image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    transform: scale(1.4); /* ZOOM: Ajusta este valor para más o menos zoom */
+    transition: transform 0.5s ease;
+}
+
+/* Imagen Secundaria debajo del nombre */
+.image-container-secondary {
+    width: 190px;
+    height: 260px;
+    margin: 25px auto;
+    border: 2px solid #d4af37;
+    border-radius: 120px; /* Crea forma de óvalo/medio círculo alargado */
+    padding: 8px;
+    position: relative;
+    background: transparent;
+    box-shadow: 0 0 25px rgba(212,175,55,0.3);
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+    animation-delay: 0.5s;
+    overflow: hidden;
+}
+
+/* Borde interno para el óvalo */
+.image-container-secondary::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 1px solid rgba(212,175,55,0.5);
+    border-radius: 110px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.xv-image-secondary {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 110px;
+    display: block;
+    transform: scale(1.1); /* Ligero zoom para llenar el óvalo */
+}
+
+/* Texto */
+.title{
+    font-family: 'Cinzel', serif;
+    font-size:38px;
+    letter-spacing: 4px;
+    color:#d4af37;
+    opacity:0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.name{
+    font-family: 'Great Vibes', cursive;
+    font-size:52px; /* Reducido ligeramente de 62px para acomodar el nombre largo */
+    color:#d4af37;
+    letter-spacing:1px;
+    margin-top:10px;
+    opacity:0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+/* Sección de Padres y Padrinos */
+.family-section {
+    margin: 25px 0;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.family-group {
+    margin-bottom: 20px;
+}
+
+.family-label {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.family-names {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 17px;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+.family-names span {
+    display: block;
+}
+
+/* Línea elegante */
+.line{
+    width:80%;
+    height:1px;
+    margin:20px auto;
+    background: linear-gradient(to right, transparent, #d4af37, transparent);
+    position: relative;
+}
+
+/* Elemento Temático: Caballo/Sombrero en el divisor */
+.divider-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1a0000;
+    padding: 0 15px;
+    color: #d4af37;
+    font-size: 20px;
+}
+
+/* Sección de Fecha Especial */
+.date-section {
+    margin-top: 30px;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.date-label {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.date-value {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 22px;
+    font-style: italic;
+    border-top: 1px solid rgba(212,175,55,0.3);
+    border-bottom: 1px solid rgba(212,175,55,0.3);
+    padding: 10px 0;
+    display: inline-block;
+    min-width: 80%;
+}
+
+/* Sección de Ceremonia y Botón */
+.ceremonia-section {
+    margin-top: 25px;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.ceremonia-label {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.ceremonia-time {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 20px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.ceremonia-venue {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 18px;
+    font-style: italic;
+    margin-bottom: 20px;
+    display: block;
+    opacity: 0.9;
+}
+
+.btn-location {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #d4af37;
+    border-radius: 50px;
+    color: #d4af37;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    background: rgba(212,175,55,0.1);
+}
+
+.btn-location:hover {
+    background: #d4af37;
+    color: #1a0000;
+    box-shadow: 0 0 15px rgba(212,175,55,0.4);
+}
+
+/* Sección de Recepción */
+.recepcion-section {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(212,175,55,0.2);
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.recepcion-label {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.recepcion-time {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 20px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.recepcion-venue {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 18px;
+    font-style: italic;
+    margin-bottom: 20px;
+    display: block;
+    opacity: 0.9;
+}
+
+/* Sección de Código de Vestimenta */
+.dress-code-section {
+    margin-top: 30px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(212,175,55,0.2);
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.dress-code-label {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.dress-code-value {
+    font-family: 'Playfair Display', serif;
+    color: #f0f0f0;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.dress-code-note {
+    font-family: 'Playfair Display', serif;
+    color: rgba(240, 240, 240, 0.7);
+    font-size: 13px;
+    font-style: italic;
+    display: block;
+    max-width: 80%;
+    margin: 0 auto;
+    line-height: 1.4;
+}
+
+/* Sección de Confirmación */
+.confirm-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(212,175,55,0.2);
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 0.5s;
+    margin-bottom: 20px;
+}
+
+.confirm-label {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.btn-confirm {
+    display: inline-block;
+    padding: 15px 35px;
+    background: #d4af37;
+    color: #1a0000;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    box-shadow: 0 0 20px rgba(212,175,55,0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-confirm:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(212,175,55,0.5);
+}
+
+/* Animaciones */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform: translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn{
+    from{
+        opacity:0;
+        transform: scale(0.6);
+    }
+    to{
+        opacity:1;
+        transform: scale(1);
+    }
+}
+
+@keyframes floatGlow{
+    0%, 100%{ 
+        transform: translateY(0); 
+        box-shadow: 0 0 40px rgba(212,175,55,0.15);
+    }
+    50%{ 
+        transform: translateY(-10px); 
+        box-shadow: 0 0 60px rgba(212,175,55,0.3);
+    }
+}
+
+/* Pantalla de Bienvenida (Overlay) */
+#welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, #5a0000, #1a0000 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 1s ease, visibility 1s;
+    cursor: pointer;
+}
+
+#welcome-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.welcome-content {
+    text-align: center;
+    animation: fadeIn 2s ease;
+}
+
+.welcome-text {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 32px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.welcome-icon {
+    width: 80px;
+    height: auto;
+    filter: brightness(0) saturate(100%) invert(77%) sepia(40%) saturate(500%) hue-rotate(5deg);
+    animation: zoomIn 2s ease;
+}
+
+.tap-to-open {
+    color: rgba(212,175,55,0.6);
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    margin-top: 30px;
+    letter-spacing: 2px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+</style>
+</head>
+
+<body style="overflow: hidden;"> <!-- Evita scroll mientras el overlay está activo -->
+
+<!-- Overlay de Bienvenida -->
+<div id="welcome-overlay" onclick="closeOverlay()">
+    <div class="welcome-content">
+        <img src="caballo2.png" class="welcome-icon" alt="Icono Caballo">
+        <div class="welcome-text">Mis XV Genesis</div>
+        <div class="tap-to-open">Toca para abrir</div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <!-- Herraduras en las esquinas -->
+        <svg class="corner-horseshoe top-left" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10 0 0,0 2,12V22H6V12A6,6 0 0,1 12,6A6,6 0 0,1 18,12V22H22V12A10,10 0 0,0 12,2M12,8A1,1 0 0,0 11,9A1,1 0 0,0 12,10A1,1 0 0,0 13,9A1,1 0 0,0 12,8M16,10A1,1 0 0,0 15,11A1,1 0 0,0 16,12A1,1 0 0,0 17,11A1,1 0 0,0 16,10M8,10A1,1 0 0,0 7,11A1,1 0 0,0 8,12A1,1 0 0,0 9,11A1,1 0 0,0 8,10M18,14A1,1 0 0,0 17,15A1,1 0 0,0 18,16A1,1 0 0,0 19,15A1,1 0 0,0 18,14M6,14A1,1 0 0,0 5,15A1,1 0 0,0 6,16A1,1 0 0,0 7,15A1,1 0 0,0 6,14Z"/></svg>
+        <svg class="corner-horseshoe top-right" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10 0 0,0 2,12V22H6V12A6,6 0 0,1 12,6A6,6 0 0,1 18,12V22H22V12A10,10 0 0,0 12,2M12,8A1,1 0 0,0 11,9A1,1 0 0,0 12,10A1,1 0 0,0 13,9A1,1 0 0,0 12,8M16,10A1,1 0 0,0 15,11A1,1 0 0,0 16,12A1,1 0 0,0 17,11A1,1 0 0,0 16,10M8,10A1,1 0 0,0 7,11A1,1 0 0,0 8,12A1,1 0 0,0 9,11A1,1 0 0,0 8,10M18,14A1,1 0 0,0 17,15A1,1 0 0,0 18,16A1,1 0 0,0 19,15A1,1 0 0,0 18,14M6,14A1,1 0 0,0 5,15A1,1 0 0,0 6,16A1,1 0 0,0 7,15A1,1 0 0,0 6,14Z"/></svg>
+        <svg class="corner-horseshoe bottom-left" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10 0 0,0 2,12V22H6V12A6,6 0 0,1 12,6A6,6 0 0,1 18,12V22H22V12A10,10 0 0,0 12,2M12,8A1,1 0 0,0 11,9A1,1 0 0,0 12,10A1,1 0 0,0 13,9A1,1 0 0,0 12,8M16,10A1,1 0 0,0 15,11A1,1 0 0,0 16,12A1,1 0 0,0 17,11A1,1 0 0,0 16,10M8,10A1,1 0 0,0 7,11A1,1 0 0,0 8,12A1,1 0 0,0 9,11A1,1 0 0,0 8,10M18,14A1,1 0 0,0 17,15A1,1 0 0,0 18,16A1,1 0 0,0 19,15A1,1 0 0,0 18,14M6,14A1,1 0 0,0 5,15A1,1 0 0,0 6,16A1,1 0 0,0 7,15A1,1 0 0,0 6,14Z"/></svg>
+        <svg class="corner-horseshoe bottom-right" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10 0 0,0 2,12V22H6V12A6,6 0 0,1 12,6A6,6 0 0,1 18,12V22H22V12A10,10 0 0,0 12,2M12,8A1,1 0 0,0 11,9A1,1 0 0,0 12,10A1,1 0 0,0 13,9A1,1 0 0,0 12,8M16,10A1,1 0 0,0 15,11A1,1 0 0,0 16,12A1,1 0 0,0 17,11A1,1 0 0,0 16,10M8,10A1,1 0 0,0 7,11A1,1 0 0,0 8,12A1,1 0 0,0 9,11A1,1 0 0,0 8,10M18,14A1,1 0 0,0 17,15A1,1 0 0,0 18,16A1,1 0 0,0 19,15A1,1 0 0,0 18,14M6,14A1,1 0 0,0 5,15A1,1 0 0,0 6,16A1,1 0 0,0 7,15A1,1 0 0,0 6,14Z"/></svg>
+
+        <!-- Iconos de Caballos Decorativos (Marcas de agua) -->
+        
+
+        <div class="name">Genesis Marisol Morales</div>
+
+        <img src="caballo.png" class="horse-separator" alt="Icono Caballo">
+
+        <!-- Imagen Secundaria debajo del nombre -->
+        <div class="image-container-secondary">
+            <img class="xv-image-secondary" src="xv3.JPG" alt="Genesis XV">
+        </div>
+
+        <img src="caballo.png" class="horse-separator" alt="Icono Caballo">
+
+        <!-- Sección de Padres y Padrinos -->
+        <div class="family-section">
+            <div class="family-group">
+                <span class="family-label">Padres</span>
+                <div class="family-names">
+                    <span>Alejandra Rubí Portillo Morales</span>
+                    <span>Luis S. Luviano Cabrera</span>
+                </div>
+            </div>
+            <div class="family-group">
+                <span class="family-label">Padrinos</span>
+                <div class="family-names">
+                    <span>Marisol Morales Rodriguez</span>
+                    <span>Jose Carmen Baez Aguilar</span>
+                </div>
+            </div>
+        </div>
+
+        <img src="caballo.png" class="horse-separator" alt="Icono Caballo">
+
+        <!-- Sección de Fecha -->
+        <div class="date-section">
+            <span class="date-label">Fecha</span>
+            <div class="date-value">Sábado 06 de Junio 2026</div>
+        </div>
+
+        <!-- Sección de Ceremonia -->
+        <div class="ceremonia-section">
+            <span class="ceremonia-label">Ceremonia</span>
+            <span class="ceremonia-time">05:00 PM</span>
+            <span class="ceremonia-venue">Parroquia Guadalupana Jarene</span>
+            <a href="https://maps.app.goo.gl/HarzEKkAiB926UMA9" target="_blank" class="btn-location">Ver Ubicación</a>
+        </div>
+
+        <!-- Sección de Recepción -->
+        <div class="recepcion-section">
+            <span class="recepcion-label">Recepción</span>
+            <span class="recepcion-time">07:00 PM</span>
+            <span class="recepcion-venue">Portillo Jardín de Eventos</span>
+            <a href="https://share.google/ej1OHwD8CtkTZkSrB" target="_blank" class="btn-location">Ver Ubicación</a>
+        </div>
+
+        <!-- Sección de Código de Vestimenta -->
+        <div class="dress-code-section">
+            <svg class="thematic-ornament hat-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12,7C9,7 7.5,8.55 6.5,10C5.5,11.45 4.24,14.15 3.65,16.35C2.62,16.7 2,17.15 2,17.65V18.15C2,19.17 4.69,20 8,20H16C19.31,20 22,19.17 22,18.15V17.65C22,17.15 21.38,16.7 20.35,16.35C19.76,14.15 18.5,11.45 17.5,10C16.5,8.55 15,7 12,7Z"/>
+            </svg>
+            <span class="dress-code-label">Código de Vestimenta</span>
+            <span class="dress-code-value">Formal / Etiqueta</span>
+            <span class="dress-code-note">Nota importante: Favor de no asistir con vestimenta de color rojo.</span>
+        </div>
+
+        <!-- Sección de Confirmación -->
+        <div class="confirm-section">
+            <span class="confirm-label">Confirma asistencia</span>
+            <a href="#" class="btn-confirm">Confirmar Asistencia</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function closeOverlay() {
+    const overlay = document.getElementById('welcome-overlay');
+    overlay.classList.add('hidden');
+    document.body.style.overflow = 'auto'; // Habilita el scroll una vez abierto
+}
+</script>
+
+</body>
+</html>
